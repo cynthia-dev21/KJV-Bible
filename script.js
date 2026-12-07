@@ -41,6 +41,10 @@ const newTestament = [
 const oldBtn = document.getElementById("oldBtn");
 const newBtn = document.getElementById("newBtn");
 const booklist = document.getElementById("booklist");
+const homeScreen = document.getElementById("homeScreen");
+const chapterScreen = document.getElementById("chapterScreen");
+const chapterTitle = document.getElementById("chapterTitle");
+const backBtn = document.getElementById("backBtn");
 
 function showBooks(list) {
   booklist.innerHTML = "";
@@ -49,6 +53,9 @@ function showBooks(list) {
     box.className = "book";
     const word = book.chapters === 1 ? "chapter" : "chapters";
     box.innerHTML = `<h3>${book.name}</h3><p>${book.chapters} ${word}</p>`;
+    box.addEventListener("click", function (){
+      openBook(book);
+    });
     booklist.appendChild(box);    
   });
 }
@@ -63,6 +70,17 @@ newBtn.addEventListener("click", function () {
   newBtn.classList.add("active");
   oldBtn.classList.remove("active");
   showBooks(newTestament);
+});
+
+function openBook(book) {
+  chapterTitle.textContent = book.name;
+  homeScreen.classList.add("hidden");
+  chapterScreen.classList.remove("hidden");
+}
+
+backBtn.addEventListener("click", function () {
+  chapterScreen.classList.add("hidden");
+  homeScreen.classList.remove("hidden");
 });
 
 showBooks(oldTestament);

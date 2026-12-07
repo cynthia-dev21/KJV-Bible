@@ -11,12 +11,21 @@
         <h1>KJV Bible</h1>
     </header>
 
-    <div class="tabs">
-        <button id="oldBtn" class="active">Old Testament</button>
-        <button id="newBtn">New Testament</button>
+    <div id="homeScreen">
+        <div class="tabs">
+            <button id="oldBtn" class="active">Old Testament</button>
+            <button id="newBtn">New Testament</button>
+        </div>
+
+        <div class="books" id="booklist"></div>
     </div>
 
-    <div class="books" id="booklist"></div>
+    <div id="chapterScreen" class="hidden">
+        <div class="topbar">
+            <button id="backBtn">&#8592;</button>
+            <h2 id="chapterTitle"></h2>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
