@@ -81,3 +81,53 @@ header {
 #chapterTitle {
   font-size: 28px;
 }
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.chapter {
+  background-color: #F5F5DC;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+#readerBackBtn {
+  font-size: 16px;
+  padding: 4px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #98623C;
+  color: #F5F5DC;
+}
+
+#readerTitle {
+  font-size: 28px;
+}
+
+.verses {
+  padding: 0 16px 16px;
+}
+
+.verse {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.verse-num {
+  color: #000000;
+  font-weight: bold;
+  min-width: 24px;
+}
+
+.verse-text {
+  line-height: 1.6;
+  font-size: 18px;
+}

@@ -45,6 +45,21 @@ const homeScreen = document.getElementById("homeScreen");
 const chapterScreen = document.getElementById("chapterScreen");
 const chapterTitle = document.getElementById("chapterTitle");
 const backBtn = document.getElementById("backBtn");
+const chapterGrid = document.getElementById("chapterGrid");
+const readerScreen = document.getElementById("readerScreen");
+const readerTitle = document.getElementById("readerTitle");
+const readerBackBtn = document.getElementById("readerBackBtn");
+const verseList = document.getElementById("verseList");
+
+let currentBook = null;
+
+const sampleVerses = [
+  "In the beginning God created the heaven and the earth.",
+  "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
+  "And God said let there be light: and there was light.",
+  "And God saw the light, that it was good: and God divided the light from the darkness.",
+  "And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day."
+];
 
 function showBooks(list) {
   booklist.innerHTML = "";
@@ -72,8 +87,23 @@ newBtn.addEventListener("click", function () {
   showBooks(newTestament);
 });
 
+function buildChapters(total) {
+  chapterGrid.innerHTML="";
+  for (let i = 1; i <= total; i++) {
+    const cell = document.createElement("div");
+    cell.className = "chapter";
+    cell.textContent = i;
+    cell.addEventListener("click", function () {
+      openChapter(i);
+    });
+    chapterGrid.appendChild(cell);
+  }
+}
+
 function openBook(book) {
+  currentBook = book;
   chapterTitle.textContent = book.name;
+  buildChapters(book.chapters);
   homeScreen.classList.add("hidden");
   chapterScreen.classList.remove("hidden");
 }
@@ -81,6 +111,28 @@ function openBook(book) {
 backBtn.addEventListener("click", function () {
   chapterScreen.classList.add("hidden");
   homeScreen.classList.remove("hidden");
+});
+
+function showVerses(verses) {
+  verseList.innerHTML = "";
+  verses.forEach(function(text, index) {
+    const row = document.createElement("div");
+    row.className = "verse";
+    row.innerHTML = `<span class="verse-num">${index + 1}</span><p class="verse-text">${text}</p>`;
+    verseList.appendChild(row);
+  });
+}
+
+function openChapter(number) {
+  readerTitle.textContent = currentBook.name + " " + number;
+  showVerses(sampleVerses);
+  chapterScreen.classList.add("hidden");
+  readerScreen.classList.remove("hidden");
+}
+
+readerBackBtn.addEventListener("click", function () {
+  readerScreen.classList.add("hidden");
+  chapterScreen.classList.remove("hidden");
 });
 
 showBooks(oldTestament);
