@@ -50,8 +50,11 @@ const readerScreen = document.getElementById("readerScreen");
 const readerTitle = document.getElementById("readerTitle");
 const readerBackBtn = document.getElementById("readerBackBtn");
 const verseList = document.getElementById("verseList");
+const prevChapterBtn = document.getElementById("prevChapterBtn");
+const nextChapterBtn = document.getElementById("nextChapterBtn");
 
 let currentBook = null;
+let currentChapter = 1;
 
 function showBooks(list) {
   booklist.innerHTML = "";
@@ -116,13 +119,24 @@ function showVerses(verses) {
 }
 
 function openChapter(number) {
+  currentChapter = number;
   readerTitle.textContent = currentBook.name + " " + number;
   const verses = KJV[currentBook.name][number - 1];
   showVerses(verses);
+  prevChapterBtn.disabled = number === 1;
+  nextChapterBtn.disabled = number === currentBook.chapters;
   window.scrollTo(0, 0);
   chapterScreen.classList.add("hidden");
   readerScreen.classList.remove("hidden");
 }
+
+prevChapterBtn.addEventListener("click", function () {
+  openChapter(currentChapter - 1);
+});
+
+nextChapterBtn.addEventListener("click", function () {
+  openChapter(currentChapter + 1);
+});
 
 readerBackBtn.addEventListener("click", function () {
   readerScreen.classList.add("hidden");

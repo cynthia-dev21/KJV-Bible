@@ -131,3 +131,24 @@ header {
   line-height: 1.6;
   font-size: 18px;
 }
+
+.nav-arrows {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+#prevChapterBtn,
+#nextChapterBtn {
+  font-size: 20px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #98623C;
+  color: #F5F5DC;
+}
+
+#prevChapterBtn:disabled,
+#nextChapterBtn:disabled {
+  opacity: 0.35;
+}
