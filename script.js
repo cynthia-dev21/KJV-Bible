@@ -52,6 +52,10 @@ const readerBackBtn = document.getElementById("readerBackBtn");
 const verseList = document.getElementById("verseList");
 const prevChapterBtn = document.getElementById("prevChapterBtn");
 const nextChapterBtn = document.getElementById("nextChapterBtn");
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+const overlay = document.getElementById("overlay");
+const menuHome = document.getElementById("menuHome");
 
 let currentBook = null;
 let currentChapter = 1;
@@ -141,6 +145,26 @@ nextChapterBtn.addEventListener("click", function () {
 readerBackBtn.addEventListener("click", function () {
   readerScreen.classList.add("hidden");
   chapterScreen.classList.remove("hidden");
+});
+
+function openMenu() {
+  sideMenu.classList.add("open");
+  overlay.classList.add("open");
+}
+
+function closeMenu() {
+  sideMenu.classList.remove("open");
+  overlay.classList.remove("open");
+}
+
+menuBtn.addEventListener("click", openMenu);
+overlay.addEventListener("click", closeMenu);
+
+menuHome.addEventListener("click", function () {
+  closeMenu();
+  readerScreen.classList.add("hidden");
+  chapterScreen.classList.add("hidden");
+  homeScreen.classList.remove("hidden");
 });
 
 showBooks(oldTestament);
