@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta chartset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KJV Bible</title>
     <link rel="stylesheet" href="style.css">
-</head>
+</head>                                             
 <body>
     <header>
         <button id="menuBtn" class="icon-btn">&#9776;</button>
@@ -64,19 +64,75 @@
     <div id="overlay" class="overlay"></div>
 
     <nav id="sideMenu" class="side-menu">
-        <h3 class="menu-heading">Book</h3>
-        <button class="menu-item" id="menuHome">Home</button>
+        <div class="menu-body">
+            <h3 class="menu-heading">Book</h3>
+            <button class="menu-item" id="menuHome">
+                <svg class="menu-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Home
+            </button>
 
-        <h3 class="menu-heading">User</h3>
-        <button class="menu-item">Favourite</button>
-        <button class="menu-item">Bookmarks</button>
-        <button class="menu-item">Notes</button>
-        <button class="menu-item">Search</button>
+            <h3 class="menu-heading">User</h3>
+            <button class="menu-item">
+                <svg class="menu-icon" viewBox="0 0 24 24"><polygon points="12,3 14.8,9 21,9.7 16.3,14 17.7,20.5 12,17 6.3,20.5 7.7,14 3,9.7 9.2,9"/></svg>
+                Favourite
+            </button>
+            <button class="menu-item">
+                <svg class="menu-icon" viewBox="0 0 24 24"><path d="M6 3 H18 V21 L12 17 L6 21 Z"/></svg>
+                Bookmarks
+            </button>
+            <button class="menu-item">
+                <svg class="menu-icon" viewBox="0 0 24 24"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z"/><line x1="14" y1="6" x2="18" y2="10"/></svg>
+                Notes
+            </button>
+            <button class="menu-item">
+                <svg class="menu-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+                Search
+            </button>
 
-        <h3 class="menu-heading">Settings</h3>
-        <button class="menu-item">Privacy policy</button>
-        <button class="menu-item">Setting</button>
-        <button class="menu-item">About</button>
+            <h3 class="menu-heading">Settings</h3>
+            <button class="menu-item">
+                <svg class="menu-icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11 V7 A4 4 0 0 1 16 7 V11"/></svg>
+                Privacy policy
+            </button>
+            <button class="menu-item">
+                <svg class="menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-width="3" stroke-dasharray="3.1 3.1" stroke-linecap="butt"/></svg>
+                Setting
+            </button>
+            
+            <details class="about">
+                <summary class="menu-item">
+                    <svg class="menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="12" y1="7.5" x2="12" y2="7.5"/></svg>
+                    About
+                    <svg class="chev" viewBox="0 0 24 24"><polygon points="6,9 18,9 12,16"/></svg>
+                </summary>
+                <div class="about-info">
+                    <a href="tel:+2347031239871">
+                        <svg class="menu-icon" viewBox="0 0 24 24"><path d="M5 4 H9 L11 9 L8.5 10.5 C9.6 12.8 11.2 14.4 13.5 15.5 L15 13 L20 15 V19 C20 19.6 19.6 20 19 20 C11 19.6 4.4 13 4 5 C4 4.4 4.4 4 5 4 Z"/></svg>
+                    
+                        +234 703 123 9871
+                    </a>
+                    <a href="https://wa.me/2347031239871" target="_blank" rel="noopener noreferrer">
+                        <svg class="menu-icon" viewBox="0 0 24 24"><path d="M4 5 H20 V16 H12 L7 20 V16 H4 Z"/></svg>
+                        WhatsApp
+                    </a>
+                    <a href="mailto:cynthiaokoye28@gmail.com">
+                        <svg class="menu-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,7 12,13 21,7"/></svg>
+                        cynthiaokoye28@gmail.com
+                    </a>
+                </div>
+            </details>
+        </div>
+
+        <div class="menu-footer">
+            <p>&copy; 2026 Cika Studios Web Development. All Rights Reserved</p>
+            <div class="social-row">
+                <a class="social" href="https://www.linkedin.com/in/chiamaka-cynthia-a136a7334" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                <a class="social" href="https://github.com/cynthia-dev21" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+                <a class="social" href="mailto:cynthiaokoye28@gmail.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,7 12,13 21,7"/></svg>
+                </a>
+            </div>
+        </div>
     </nav>
 
     <script src="kjv.js"></script>
