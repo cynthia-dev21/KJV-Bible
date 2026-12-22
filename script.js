@@ -167,4 +167,14 @@ menuHome.addEventListener("click", function () {
   homeScreen.classList.remove("hidden");
 });
 
+const splash = document.getElementById("splash");
+
+setTimeout(function () {
+  splash.classList.add("fade-out");
+}, 2000);
+
+setTimeout(function () {
+  splash.remove();
+}, 2600);
+
 showBooks(oldTestament);

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1888 1916" role="img" aria-label="Cika logo">
+  <defs>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="603" y1="428" x2="443" y2="868">
+      <stop offset="0" stop-color="#FF0000"/>
+      <stop offset="1" stop-color="#FF2955"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="1276" y1="280" x2="1383" y2="883">
+      <stop offset="0" stop-color="#0000FF"/>
+      <stop offset="1" stop-color="#4D4EFF"/>
+    </linearGradient>
+    <linearGradient id="pink" gradientUnits="userSpaceOnUse" x1="658" y1="1243" x2="357" y2="1602">
+      <stop offset="0" stop-color="#FF0066"/>
+      <stop offset="1" stop-color="#F817CF"/>
+    </linearGradient>
+    <linearGradient id="purple" gradientUnits="userSpaceOnUse" x1="1304" y1="1322" x2="1471" y2="1681">
+      <stop offset="0" stop-color="#A329CC"/>
+      <stop offset="1" stop-color="#F72AFE"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="944" cy="958" rx="944" ry="958" fill="#000000"/>
+  <ellipse cx="566" cy="529.5" rx="360" ry="394" fill="url(#red)"/>
+  <ellipse cx="1320" cy="528.5" rx="360" ry="394" fill="url(#blue)"/>
+  <ellipse cx="565.5" cy="1353.5" rx="360" ry="394" fill="url(#pink)"/>
+  <ellipse cx="1319" cy="1354.5" rx="360" ry="394" fill="url(#purple)"/>
+</svg>
