@@ -177,4 +177,10 @@ setTimeout(function () {
   splash.remove();
 }, 2600);
 
+document.querySelectorAll(".menu-open").forEach(function (btn) {
+  btn.addEventListener("click", openMenu);
+});
+
+document.addEventListener("touchstart", function () {}, { passive: true });
+
 showBooks(oldTestament);
