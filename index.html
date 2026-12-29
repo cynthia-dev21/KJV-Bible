@@ -76,11 +76,15 @@
         <div class="topbar">
             <button class="icon-btn menu-open">&#9776;</button>
             <button id="readerBackBtn">&#8592;</button>
-            <h2 id="readerTitle"></h2>
+            <button id="chapterToggle" class="chapter-toggle">
+                <span id="readerTitle"></span>
+                <span>&#9662;</span>
+            </button>
             <div class="nav-arrows">
                 <button id="prevChapterBtn">&#8249;</button>
                 <button id="nextChapterBtn">&#8250;</button>
             </div>
+            <div id="chapterDropdown" class="chapter-dropdown hidden"></div>
         </div>
         <div class="verses" id="verseList"></div>
     </div>

@@ -16,8 +16,8 @@ const oldTestament = [
   { name: "Joel", chapters: 3 }, { name: "Amos", chapters: 9 },
   { name: "Obadiah", chapters: 1 }, { name: "Jonah", chapters: 4 },
   { name: "Micah", chapters: 7 }, { name: "Nahum", chapters: 3 },
-  { name: "Habakkuk", chapters: 3 }, {name: "Zaphaniah", chapters: 3 },
-  { name: "Haggai", chapters: 2 }, { name: "Zachariah", chapters: 14 },
+  { name: "Habakkuk", chapters: 3 }, {name: "Zephaniah", chapters: 3 },
+  { name: "Haggai", chapters: 2 }, { name: "Zechariah", chapters: 14 },
   { name: "Malachi", chapters: 4 }
 ];
 
@@ -59,6 +59,10 @@ const menuHome = document.getElementById("menuHome");
 
 let currentBook = null;
 let currentChapter = 1;
+
+const chapterToggle = document.getElementById("chapterToggle");
+const chapterDropdown = document.getElementById("chapterDropdown");
+const allBooks = oldTestament.concat(newTestament);
 
 function showBooks(list) {
   booklist.innerHTML = "";
@@ -125,21 +129,57 @@ function showVerses(verses) {
 function openChapter(number) {
   currentChapter = number;
   readerTitle.textContent = currentBook.name + " " + number;
-  const verses = KJV[currentBook.name][number - 1];
-  showVerses(verses);
-  prevChapterBtn.disabled = number === 1;
-  nextChapterBtn.disabled = number === currentBook.chapters;
+  showVerses(KJV[currentBook.name][number - 1]);
+
+  const position = allBooks.indexOf(currentBook);
+  prevChapterBtn.disabled = position === 0;
+  nextChapterBtn.disabled = position === allBooks.length - 1;
+
+  chapterDropdown.classList.add("hidden");
   window.scrollTo(0, 0);
   chapterScreen.classList.add("hidden");
   readerScreen.classList.remove("hidden");
 }
 
-prevChapterBtn.addEventListener("click", function () {
-  openChapter(currentChapter - 1);
-});
+function goToBook(book, number) {
+  currentBook = book;
+  chapterTitle.textContent = book.name;
+  buildChapters(book.chapters);
+  openChapter(number);
+}
 
 nextChapterBtn.addEventListener("click", function () {
-  openChapter(currentChapter + 1);
+  const position = allBooks.indexOf(currentBook);
+    goToBook(allBooks[position + 1], 1);
+});
+
+prevChapterBtn.addEventListener("click", function () {
+    const position = allBooks.indexOf(currentBook);
+    goToBook(allBooks[position - 1], 1);
+});
+
+function buildDropdown() {
+  chapterDropdown.innerHTML = ""
+  for (let i = 1; i <= currentBook.chapters; i++) {
+    const cell = document.createElement("div");
+    cell.className = i === currentChapter ? "chapter current" : "chapter";
+    cell.textContent = i;
+    cell.addEventListener("click", function () {
+      openChapter(i);
+    });
+    chapterDropdown.appendChild(cell);
+  }
+}
+
+chapterToggle.addEventListener("click", function () {
+  buildDropdown();
+  chapterDropdown.classList.toggle("hidden");
+});
+
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".chapter-toggle, .chapter-dropdown")) {
+    chapterDropdown.classList.add("hidden");
+  }
 });
 
 readerBackBtn.addEventListener("click", function () {
