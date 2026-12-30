@@ -412,4 +412,83 @@ document.getElementById("menuHome").addEventListener("click", function () {
   savedScreen.classList.add("hidden");
 });
 
+const searchScreen = document.getElementById("searchScreen");
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+function openSearch() {
+  homeScreen.classList.add("hidden");
+  chapterScreen.classList.add("hidden");
+  readerScreen.classList.add("hidden");
+  savedScreen.classList.add("hidden");
+  searchScreen.classList.remove("hidden");
+  closeMenu();
+  searchInput.focus();
+}
+
+function addResult(title, text, action) {
+  const card = document.createElement("div");
+  card.className = "saved-card";
+  card.innerHTML = `<strong>${title}</strong><p>${text}</p>`;
+  card.addEventListener("click", function () {
+    searchScreen.classList.add("hidden");
+    action();
+  });
+  searchResults.appendChild(card);
+}
+
+function runSearch() {
+  const words = searchInput.value.trim().toLowerCase();
+  searchResults.innerHTML = "";
+  if (words.length < 2) {
+    return;
+  }
+
+  const count = document.createElement("p");
+  count.className = "result-count";
+  searchResults.appendChild(count);
+  let found = 0;
+
+  allBooks.forEach(function (book) {
+    if (book.name.toLowerCase().includes(words)) {
+      addResult(book.name, book.chapters + " chapters", function () {
+        openBook(book);
+      });
+    }
+  });
+
+  allBooks.forEach(function (book) {
+    KJV[book.name].forEach(function (verses, c) {
+      verses.forEach(function (text, v) {
+        const key = book.name + " " + (c + 1) + ":" + (v + 1);
+        if (text.toLowerCase().includes(words) || key.toLowerCase() === words) {
+          found = found + 1;
+          if (found <= 100) {
+            addResult(key, text, function () {
+              goToVerse(book.name, c + 1, v + 1);
+            });
+          }
+        }
+      });
+    });
+  });
+
+  count.textContent = found + (found === 1 ? " verse" : " verses") + " found" + (found > 100 ? ", showing the first 100" : "");
+}
+
+searchInput.addEventListener("input", runSearch);
+document.getElementById("searchBtn").addEventListener("click", openSearch);
+document.getElementById("menuSearch").addEventListener("click", openSearch);
+
+document.getElementById("searchBackBtn").addEventListener("click", function () {
+  searchScreen.classList.add("hidden");
+  homeScreen.classList.remove("hidden");
+});
+
+["menuHome", "menuFav", "menuMarks", "menuNotes"].forEach(function (id) {
+  document.getElementById(id).addEventListener("click", function () {
+    searchScreen.classList.add("hidden");
+  });
+});
+
 showBooks(oldTestament);

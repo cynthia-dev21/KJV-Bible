@@ -693,3 +693,19 @@ button:active, .book:active, .chapter:active, .social:active {
   font-size: 64px;
   margin-bottom: 8px;
 }
+
+#searchInput {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #F5F5DC;
+  color: #000000;
+}
+
+.result-count {
+  margin-bottom: 12px;
+  opacity: 0.6;
+}

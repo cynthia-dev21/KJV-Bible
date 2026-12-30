@@ -98,6 +98,15 @@
         <div id="savedList" class="saved-list"></div>
     </div>
 
+    <div id="searchScreen" class="hidden">
+        <div class="topbar">
+            <button class="icon-btn menu-open">&#9776;</button>
+            <button class="icon-btn" id="searchBackBtn">&#8592;</button>
+            <input id="searchInput" type="search" placeholder="Search a book or word">
+        </div>
+        <div id="searchResults" class="saved-list"></div>
+    </div>
+
     <div id="overlay" class="overlay"></div>
 
     <nav id="sideMenu" class="side-menu">
@@ -121,7 +130,7 @@
                 <svg class="menu-icon" viewBox="0 0 24 24"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z"/><line x1="14" y1="6" x2="18" y2="10"/></svg>
                 Notes
             </button>
-            <button class="menu-item">
+            <button class="menu-item" id="menuSearch">
                 <svg class="menu-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
                 Search
             </button>
