@@ -613,3 +613,36 @@ button:active, .book:active, .chapter:active, .social:active {
   background-color: #1E1A17;
   color: #F5F5DC;
 }
+
+#noteBox {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 1px solid #98623C;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+}
+
+#noteSave {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #98623C;
+  color: #F5F5DC;
+}
+
+#noteDelete {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #98623C;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+}

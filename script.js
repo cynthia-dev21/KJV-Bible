@@ -242,6 +242,8 @@ const verseSheet = document.getElementById("verseSheet");
 const sheetTitle = document.getElementById("sheetTitle");
 const favBtn = document.getElementById("favBtn");
 const markBtn = document.getElementById("markBtn");
+const noteBox = document.getElementById("noteBox");
+const noteSave = document.getElementById("noteSave");
 const verseData = JSON.parse(localStorage.getItem("verseData")) || {};
 let selectedRow = null;
 let selectedKey = "";
@@ -253,7 +255,7 @@ function paintVerse(row, key) {
     row.classList.add("highlight", saved.colour);
   }
   row.querySelector(".verse-marks").textContent =
-    (saved.favourite ? "★" : "") + (saved.bookmark ? "🔖" : "");
+    (saved.favourite ? "★" : "") + (saved.bookmark ? "🔖" : "") + (saved.note ? "📝" : "");
 }
 
 function openSheet(row, key) {
@@ -263,6 +265,7 @@ function openSheet(row, key) {
   row.classList.add("selected");
   sheetTitle.textContent = key;
   updateButtons();
+  noteBox.value = (verseData[key] || {}).note || "";
   verseSheet.classList.add("open");
 }
 
@@ -309,6 +312,24 @@ document.addEventListener("click", function (event) {
   if (!event.target.closest(".verse, .verse-sheet")) {
     closeSheet();
   }
+});
+
+noteSave.addEventListener("click", function () {
+  const saved = verseData[selectedKey] || {};
+  saved.note = noteBox.value.trim();
+  verseData[selectedKey] = saved;
+  localStorage.setItem("verseData", JSON.stringify(verseData));
+  paintVerse(selectedRow, selectedKey);
+  selectedRow.classList.add("selected");
+  noteSave.textContent = "Saved ✓";
+  setTimeout(function () {
+    noteSave.textContent = "Save note";
+  }, 1500);
+});
+
+document.getElementById("noteDelete").addEventListener("click", function () {
+  noteBox.value = "";
+  noteSave.click();
 });
 
 showBooks(oldTestament);
