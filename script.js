@@ -223,4 +223,15 @@ document.querySelectorAll(".menu-open").forEach(function (btn) {
 
 document.addEventListener("touchstart", function () {}, { passive: true });
 
+const darkToggle = document.getElementById("darkToggle");
+
+if (localStorage.getItem("darkMode") === "on") {
+  document.body.classList.add("dark");
+}
+
+darkToggle.addEventListener("click", function () {
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("darkMode", isDark ? "on" : "off");
+});
+
 showBooks(oldTestament);

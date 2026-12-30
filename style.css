@@ -465,3 +465,62 @@ button:active, .book:active, .chapter:active, .social:active {
   background-color: #98623C;
   color: #F5F5DC;
 }
+
+.switch {
+  position: relative;
+  margin-left: auto;
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background-color: #BBBBBB;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  transition: transform 0.25s;
+}
+
+.dark .switch {
+  background-color: #98623C;
+}
+
+.dark .switch::after {
+  transform: translateX(18px);
+}
+
+.dark {
+  background-color: #121212;
+  color: #F5F5DC;
+}
+
+.dark .side-menu,
+.dark .chapter-dropdown {
+  background-color: #1E1A17;
+  color: #F5F5DC;
+}
+
+.dark .book,
+.dark .chapter:not(.current),
+.dark .tabs button:not(.active) {
+  background-color: #2C2521;
+  color: #F5F5DC;
+}
+
+.dark .menu-item,
+.dark .about-info a,
+.dark .verse-num {
+  color: #F5F5DC;
+}
+
+.dark .menu-heading,
+.dark .menu-icon,
+.dark .chev {
+  color: #D9A883;
+}
