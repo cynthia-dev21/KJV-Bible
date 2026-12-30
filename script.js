@@ -332,4 +332,84 @@ document.getElementById("noteDelete").addEventListener("click", function () {
   noteSave.click();
 });
 
+const savedScreen = document.getElementById("savedScreen");
+const savedTitle = document.getElementById("savedTitle");
+const savedList = document.getElementById("savedList");
+
+function openSaved(title, name) {
+  savedTitle.textContent = title;
+  savedList.innerHTML = "";
+
+  Object.keys(verseData).forEach(function (key) {
+    if (!verseData[key][name]) {
+      return;
+    }
+    const space = key.lastIndexOf(" ");
+    const bookName = key.slice(0, space);
+    const numbers = key.slice(space + 1).split(":");
+    const chapter = Number(numbers[0]);
+    const verse = Number(numbers[1]);
+
+    const card = document.createElement("div");
+    card.className = "saved-card";
+    card.innerHTML = `<strong>${key}</strong><p>${KJV[bookName][chapter - 1][verse - 1]}</p>`;
+
+    if (name === "note") {
+      const note = document.createElement("p");
+      note.className = "saved-note";
+      note.textContent = "📝 " + verseData[key].note;
+      card.appendChild(note);
+    }
+
+    card.addEventListener("click", function () {
+      goToVerse(bookName, chapter, verse);
+    });
+    savedList.appendChild(card);
+  });
+
+  if (savedList.innerHTML === "") {
+    const icons = { favourite: "☆", bookmark: "🔖", note: "📝" };
+    savedList.innerHTML = `<div class="empty"><span class="empty-icon">${icons[name]}</span>Nothing saved here yet</div>`;
+  }
+
+  homeScreen.classList.add("hidden");
+  chapterScreen.classList.add("hidden");
+  readerScreen.classList.add("hidden");
+  savedScreen.classList.remove("hidden");
+  closeMenu();
+  window.scrollTo(0, 0);
+}
+
+function goToVerse(bookName, chapter, verse) {
+  const book = allBooks.find(function (item) {
+    return item.name === bookName;
+  });
+  savedScreen.classList.add("hidden");
+  goToBook(book, chapter);
+  const row = verseList.children[verse - 1];
+  row.scrollIntoView({ block: "center" });
+  row.classList.add("flash");
+}
+
+document.getElementById("menuFav").addEventListener("click", function () {
+  openSaved("Favourites", "favourite");
+});
+
+document.getElementById("menuMarks").addEventListener("click", function () {
+  openSaved("Bookmarks", "bookmark");
+});
+
+document.getElementById("menuNotes").addEventListener("click", function () {
+  openSaved("Notes", "note");
+});
+
+document.getElementById("savedBackBtn").addEventListener("click", function () {
+  savedScreen.classList.add("hidden");
+  homeScreen.classList.remove("hidden");
+});
+
+document.getElementById("menuHome").addEventListener("click", function () {
+  savedScreen.classList.add("hidden");
+});
+
 showBooks(oldTestament);

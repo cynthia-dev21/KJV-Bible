@@ -89,6 +89,15 @@
         <div class="verses" id="verseList"></div>
     </div>
 
+    <div id="savedScreen" class="hidden">
+        <div class="topbar">
+            <button class="icon-btn menu-open">&#9776;</button>
+             <button class="icon-btn" id="savedBackBtn">&#8592;</button>
+            <h2 id="savedTitle"></h2>
+        </div>
+        <div id="savedList" class="saved-list"></div>
+    </div>
+
     <div id="overlay" class="overlay"></div>
 
     <nav id="sideMenu" class="side-menu">
@@ -100,15 +109,15 @@
             </button>
 
             <h3 class="menu-heading">User</h3>
-            <button class="menu-item">
+            <button class="menu-item" id="menuFav">
                 <svg class="menu-icon" viewBox="0 0 24 24"><polygon points="12,3 14.8,9 21,9.7 16.3,14 17.7,20.5 12,17 6.3,20.5 7.7,14 3,9.7 9.2,9"/></svg>
                 Favourite
             </button>
-            <button class="menu-item">
+            <button class="menu-item" id="menuMarks">
                 <svg class="menu-icon" viewBox="0 0 24 24"><path d="M6 3 H18 V21 L12 17 L6 21 Z"/></svg>
                 Bookmarks
             </button>
-            <button class="menu-item">
+            <button class="menu-item" id="menuNotes">
                 <svg class="menu-icon" viewBox="0 0 24 24"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z"/><line x1="14" y1="6" x2="18" y2="10"/></svg>
                 Notes
             </button>

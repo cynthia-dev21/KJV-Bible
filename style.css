@@ -646,3 +646,50 @@ button:active, .book:active, .chapter:active, .social:active {
   background: none;
   color: inherit;
 }
+
+.saved-list {
+  padding: 16px;
+}
+
+.saved-card {
+  margin-bottom: 12px;
+  padding: 14px;
+  border-left: 4px solid #98623C;
+  border-radius: 8px;
+  background-color: rgba(152, 98, 60, 0.12);
+  cursor: pointer;
+}
+
+.saved-card p {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.saved-note {
+  font-style: italic;
+}
+
+.verse.flash {
+  animation: flash 2s;
+}
+
+@keyframes flash {
+  from { outline: 3px solid #98623C; }
+  to { outline: 3px solid transparent; }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 65vh;
+  font-size: 18px;
+  opacity: 0.4;
+  user-select: none;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 8px;
+}
