@@ -491,4 +491,65 @@ document.getElementById("searchBackBtn").addEventListener("click", function () {
   });
 });
 
+const settingScreen = document.getElementById("settingScreen");
+const clearBtn = document.getElementById("clearBtn");
+
+function setupChoice(boxId, variable, saveName, startValue) {
+  const buttons = document.querySelectorAll("#" + boxId + " button");
+
+  function apply(value) {
+    document.documentElement.style.setProperty(variable, value);
+    localStorage.setItem(saveName, value);
+    buttons.forEach(function (btn) {
+      btn.classList.toggle("on", btn.dataset.value === value);
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      apply(btn.dataset.value);
+    });
+  });
+
+  apply(localStorage.getItem(saveName) || startValue);
+}
+
+setupChoice("sizeChoices", "--verse-size", "verseSize", "18px");
+setupChoice("fontChoices", "--verse-font", "verseFont", "Arial, sans-serif");
+
+clearBtn.addEventListener("click", function () {
+  if (confirm("Delete all your highlights, favourites, bookmarks and notes? This can't be undone.")) {
+    Object.keys(verseData).forEach(function (key) {
+      delete verseData[key];
+    });
+    localStorage.removeItem("verseData");
+    clearBtn.textContent = "Cleared ✓";
+    setTimeout(function () {
+      clearBtn.textContent = "Clear my data";
+    }, 1500);
+  }
+});
+
+document.getElementById("menuSetting").addEventListener("click", function () {
+  homeScreen.classList.add("hidden");
+  chapterScreen.classList.add("hidden");
+  readerScreen.classList.add("hidden");
+  savedScreen.classList.add("hidden");
+  searchScreen.classList.add("hidden");
+  settingScreen.classList.remove("hidden");
+  closeMenu();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("settingBackBtn").addEventListener("click", function () {
+  settingScreen.classList.add("hidden");
+  homeScreen.classList.remove("hidden");
+});
+
+["menuHome", "menuFav", "menuMarks", "menuNotes", "menuSearch"].forEach(function (id) {
+  document.getElementById(id).addEventListener("click", function () {
+    settingScreen.classList.add("hidden");
+  });
+});
+
 showBooks(oldTestament);

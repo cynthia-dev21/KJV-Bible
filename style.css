@@ -709,3 +709,34 @@ button:active, .book:active, .chapter:active, .social:active {
   margin-bottom: 12px;
   opacity: 0.6;
 }
+
+.verse-text {
+  font-size: var(--verse-size, 18px);
+  font-family: var(--verse-font, inherit);
+}
+
+.setting-label {
+  margin: 8px 0 10px;
+}
+
+.sample {
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 8px;
+  background-color: rgba(152, 98, 60, 0.12);
+}
+
+#clearBtn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #C0392B;
+  border-radius: 8px;
+  background: none;
+  color: #C0392B;
+}
+
+.dark #clearBtn {
+  color: #FF8A7A;
+  border-color: #FF8A7A;
+}
