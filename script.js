@@ -118,10 +118,14 @@ backBtn.addEventListener("click", function () {
 
 function showVerses(verses) {
   verseList.innerHTML = "";
-  verses.forEach(function(text, index) {
+  verses.forEach(function (text, index) {
+    const key = currentBook.name + " " + currentChapter + ":" + (index + 1);
     const row = document.createElement("div");
-    row.className = "verse";
-    row.innerHTML = `<span class="verse-num">${index + 1}</span><p class="verse-text">${text}</p>`;
+    row.innerHTML = `<span class="verse-num">${index + 1}</span><p class="verse-text">${text}</p><span class="verse-marks"></span>`;
+    paintVerse(row, key);
+    row.addEventListener("click", function () {
+      openSheet(row, key);
+    });
     verseList.appendChild(row);
   });
 }
@@ -232,6 +236,79 @@ if (localStorage.getItem("darkMode") === "on") {
 darkToggle.addEventListener("click", function () {
   const isDark = document.body.classList.toggle("dark");
   localStorage.setItem("darkMode", isDark ? "on" : "off");
+});
+
+const verseSheet = document.getElementById("verseSheet");
+const sheetTitle = document.getElementById("sheetTitle");
+const favBtn = document.getElementById("favBtn");
+const markBtn = document.getElementById("markBtn");
+const verseData = JSON.parse(localStorage.getItem("verseData")) || {};
+let selectedRow = null;
+let selectedKey = "";
+
+function paintVerse(row, key) {
+  const saved = verseData[key] || {};
+  row.className = "verse";
+  if (saved.colour) {
+    row.classList.add("highlight", saved.colour);
+  }
+  row.querySelector(".verse-marks").textContent =
+    (saved.favourite ? "★" : "") + (saved.bookmark ? "🔖" : "");
+}
+
+function openSheet(row, key) {
+  closeSheet();
+  selectedRow = row;
+  selectedKey = key;
+  row.classList.add("selected");
+  sheetTitle.textContent = key;
+  updateButtons();
+  verseSheet.classList.add("open");
+}
+
+function closeSheet() {
+  verseSheet.classList.remove("open");
+  if (selectedRow) {
+    selectedRow.classList.remove("selected");
+  }
+}
+
+function updateButtons() {
+  const saved = verseData[selectedKey] || {};
+  favBtn.classList.toggle("on", Boolean(saved.favourite));
+  markBtn.classList.toggle("on", Boolean(saved.bookmark));
+}
+
+function saveVerse(name, value) {
+  const saved = verseData[selectedKey] || {};
+  saved[name] = saved[name] === value ? "" : value;
+  verseData[selectedKey] = saved;
+  localStorage.setItem("verseData", JSON.stringify(verseData));
+  paintVerse(selectedRow, selectedKey);
+  selectedRow.classList.add("selected");
+  updateButtons();
+}
+
+document.querySelectorAll(".colour").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    saveVerse("colour", btn.dataset.colour);
+  });
+});
+
+favBtn.addEventListener("click", function () {
+  saveVerse("favourite", true);
+});
+
+markBtn.addEventListener("click", function () {
+  saveVerse("bookmark", true);
+});
+
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".verse, .verse-sheet")) {
+    closeSheet();
+  }
 });
 
 showBooks(oldTestament);

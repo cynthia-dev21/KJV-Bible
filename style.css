@@ -524,3 +524,92 @@ button:active, .book:active, .chapter:active, .social:active {
 .dark .chev {
   color: #D9A883;
 }
+
+.verse {
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.verse.selected {
+  outline: 2px dashed #98623C;
+}
+
+.verse.highlight,
+.verse.highlight .verse-num {
+  color: #000000;
+}
+
+.verse-marks {
+  margin-left: auto;
+}
+
+.yellow { background-color: #FFF176; }
+.red { background-color: #FF9E94; }
+.green { background-color: #A5E6A8; }
+.blue { background-color: #9FD3FF; }
+.pink { background-color: #FFB3DA; }
+
+.verse-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  padding: 16px;
+  background-color: #F5F5DC;
+  color: #000000;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(110%);
+  transition: transform 0.25s;
+}
+
+.verse-sheet.open {
+  transform: translateY(0);
+}
+
+.sheet-top,
+.colours,
+.sheet-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sheet-top {
+  justify-content: space-between;
+}
+
+#sheetClose {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: inherit;
+}
+
+.colour {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+}
+
+.sheet-actions button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #98623C;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+}
+
+.sheet-actions button.on {
+  background-color: #98623C;
+  color: #F5F5DC;
+}
+
+.dark .verse-sheet {
+  background-color: #1E1A17;
+  color: #F5F5DC;
+}
