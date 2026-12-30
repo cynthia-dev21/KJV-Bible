@@ -552,4 +552,29 @@ document.getElementById("settingBackBtn").addEventListener("click", function () 
   });
 });
 
+const privacyScreen = document.getElementById("privacyScreen");
+
+document.getElementById("menuPrivacy").addEventListener("click", function () {
+  homeScreen.classList.add("hidden");
+  chapterScreen.classList.add("hidden");
+  readerScreen.classList.add("hidden");
+  savedScreen.classList.add("hidden");
+  searchScreen.classList.add("hidden");
+  settingScreen.classList.add("hidden");
+  privacyScreen.classList.remove("hidden");
+  closeMenu();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("privacyBackBtn").addEventListener("click", function () {
+  privacyScreen.classList.add("hidden");
+  homeScreen.classList.remove("hidden");
+});
+
+["menuHome", "menuFav", "menuMarks", "menuNotes", "menuSearch", "menuSetting"].forEach(function (id) {
+  document.getElementById(id).addEventListener("click", function () {
+    privacyScreen.classList.add("hidden");
+  });
+});
+
 showBooks(oldTestament);

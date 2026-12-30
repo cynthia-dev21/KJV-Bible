@@ -740,3 +740,21 @@ button:active, .book:active, .chapter:active, .social:active {
   color: #FF8A7A;
   border-color: #FF8A7A;
 }
+
+.policy {
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+.policy h3 {
+  margin: 20px 0 6px;
+  color: #98623C;
+}
+
+.policy a {
+  color: inherit;
+}
+
+.dark .policy h3 {
+  color: #D9A883;
+}
