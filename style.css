@@ -532,7 +532,11 @@ button:active, .book:active, .chapter:active, .social:active {
 }
 
 .verse.selected {
-  outline: 2px dashed #98623C;
+ box-shadow: inset 0 0 0 999px rgba(80, 80, 80, 0.25);
+}
+
+.dark .verse.selected {
+  box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.18);
 }
 
 .verse.highlight,
@@ -674,8 +678,8 @@ button:active, .book:active, .chapter:active, .social:active {
 }
 
 @keyframes flash {
-  from { outline: 3px solid #98623C; }
-  to { outline: 3px solid transparent; }
+  from { box-shadow: inset 0 0 0 999px rgba(80, 80, 80, 0.35); }
+  to { box-shadow: inset 0 0 0 999px rgba(80, 80, 80, 0); }
 }
 
 .empty {
@@ -757,4 +761,41 @@ button:active, .book:active, .chapter:active, .social:active {
 
 .dark .policy h3 {
   color: #D9A883;
+}
+
+.verse-marks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.verse-marks .menu-icon,
+.saved-note .menu-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.saved-note .menu-icon {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.verse.highlight .menu-icon {
+  color: #6B3F22;
+}
+
+.empty-icon .menu-icon {
+  width: 64px;
+  height: 64px;
+  color: inherit;
+  stroke-width: 1;
+}
+
+.verse .fav-mark .menu-icon {
+  color: #C62828;
+  fill: #C62828;
+}
+
+.side-menu:not(.open) {
+  box-shadow: none;
 }

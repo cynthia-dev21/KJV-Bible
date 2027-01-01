@@ -245,6 +245,11 @@ const markBtn = document.getElementById("markBtn");
 const noteBox = document.getElementById("noteBox");
 const noteSave = document.getElementById("noteSave");
 const verseData = JSON.parse(localStorage.getItem("verseData")) || {};
+const icons = {
+  favourite: `<span class="fav-mark">${document.querySelector("#menuFav .menu-icon").outerHTML}</span>`,
+  bookmark: document.querySelector("#menuMarks .menu-icon").outerHTML,
+  note: document.querySelector("#menuNotes .menu-icon").outerHTML
+};
 let selectedRow = null;
 let selectedKey = "";
 
@@ -254,8 +259,8 @@ function paintVerse(row, key) {
   if (saved.colour) {
     row.classList.add("highlight", saved.colour);
   }
-  row.querySelector(".verse-marks").textContent =
-    (saved.favourite ? "★" : "") + (saved.bookmark ? "🔖" : "") + (saved.note ? "📝" : "");
+  row.querySelector(".verse-marks").innerHTML =
+    (saved.favourite ? icons.favourite : "") + (saved.bookmark ? icons.bookmark : "") + (saved.note ? icons.note : "");
 }
 
 function openSheet(row, key) {
@@ -357,7 +362,8 @@ function openSaved(title, name) {
     if (name === "note") {
       const note = document.createElement("p");
       note.className = "saved-note";
-      note.textContent = "📝 " + verseData[key].note;
+      note.textContent = verseData[key].note;
+      note.insertAdjacentHTML("afterbegin", icons.note);
       card.appendChild(note);
     }
 
@@ -368,7 +374,6 @@ function openSaved(title, name) {
   });
 
   if (savedList.innerHTML === "") {
-    const icons = { favourite: "☆", bookmark: "🔖", note: "📝" };
     savedList.innerHTML = `<div class="empty"><span class="empty-icon">${icons[name]}</span>Nothing saved here yet</div>`;
   }
 
