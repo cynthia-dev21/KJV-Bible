@@ -583,3 +583,7 @@ document.getElementById("privacyBackBtn").addEventListener("click", function () 
 });
 
 showBooks(oldTestament);
+
+if ("serviceWorker" in navigator && location.hostname !== "127.0.0.1") {
+  navigator.serviceWorker.register("sw.js");
+}
